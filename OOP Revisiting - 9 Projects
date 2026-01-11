@@ -1,0 +1,183 @@
+1.Classes and Objects
+
+public class Car {
+    String name;
+    int speed;
+
+    void show() {
+        System.out.println(name + " speed is " + speed);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Car c = new Car();
+        c.name = "BMW";
+        c.speed = 120;
+        c.show();
+    }
+}
+2.Access Modifiers
+public class Person {
+    private String name;
+
+    public void setName(String n) {
+        name = n;
+    }
+
+    public String getName() {
+        return name;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Person p = new Person();
+        p.setName("Rahim");
+        System.out.println(p.getName());
+    }
+}
+3.Inheritance + Protected
+
+public class Animal {
+    protected String type = "Dog";
+
+    void show() {
+        System.out.println("This is an animal");
+    }
+}
+public class Dog extends Animal {
+    void sound() {
+        System.out.println(type + " says woof");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Dog d = new Dog();
+        d.show();
+        d.sound();
+    }
+}
+4.Encapsulation
+public class Account {
+    private double balance = 0;
+
+    public void addMoney(double amount) {
+        balance += amount;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Account a = new Account();
+        a.addMoney(500);
+        System.out.println(a.getBalance());
+    }
+}
+5.Abstract Class
+public abstract class Animal {
+    abstract void sound();
+
+    void sleep() {
+        System.out.println("Sleeping");
+    }
+}
+public class Cat extends Animal {
+    void sound() {
+        System.out.println("Meow");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Cat c = new Cat();
+        c.sound();
+        c.sleep();
+    }
+}
+6.Interface
+public interface Animal {
+    void sound();
+}
+public class Cow implements Animal {
+    public void sound() {
+        System.out.println("Moo");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Cow c = new Cow();
+        c.sound();
+    }
+}
+8.ATM Mini Project
+import java.util.Scanner;
+
+public class ATM {
+    double balance = 1000;
+
+    void deposit(double amt) {
+        balance += amt;
+    }
+
+    void withdraw(double amt) {
+        if (amt <= balance)
+            balance -= amt;
+        else
+            System.out.println("Not enough balance");
+    }
+
+    void show() {
+        System.out.println("Balance: " + balance);
+    }
+
+    public static void main(String[] args) {
+        ATM a = new ATM();
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+            System.out.println("1 Deposit 2 Withdraw 3 Balance 4 Exit");
+            int ch = sc.nextInt();
+
+            if (ch == 1) {
+                a.deposit(sc.nextDouble());
+            } 
+            else if (ch == 2) {
+                a.withdraw(sc.nextDouble());
+            } 
+            else if (ch == 3) {
+                a.show();
+            } 
+            else {
+                break;
+            }
+        }
+    }
+}
+9.Calculator Mini Project
+import java.util.Scanner;
+
+public class Calculator {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter 1st number: ");
+        double a = sc.nextDouble();
+
+        System.out.print("Enter 2nd number: ");
+        double b = sc.nextDouble();
+
+        System.out.print("Choose + - * / : ");
+        char op = sc.next().charAt(0);
+
+        double r = 0;
+
+        if (op == '+') r = a + b;
+        else if (op == '-') r = a - b;
+        else if (op == '*') r = a * b;
+        else if (op == '/') r = a / b;
+
+        System.out.println("Result: " + r);
+    }
+}
